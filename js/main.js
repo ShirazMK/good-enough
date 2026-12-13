@@ -62,7 +62,9 @@ const statFocusEl = $("#stat-focus");
 const statExtraEl = $("#stat-extra");
 const statPausesEl = $("#stat-pauses");
 const themeToggleButton = $("#theme-toggle");
-const visionSelect = $("#vision");
+const visionButton = $("#vision-button");
+const visionLabel = $("#vision-label");
+const visionMenu = $("#vision-menu");
 const whyEl = $("#why");
 const whyLink = $("#why-link");
 // Picks a random item from a list
@@ -464,7 +466,7 @@ buildPresets();
 render();
 startTicking();
 setupTheme(themeToggleButton);
-setupVision(visionSelect);
+setupVision(visionButton, visionLabel, visionMenu);
 setupKeyboard();
 // Turn on the ring animation after the first frame has been drawn
 requestAnimationFrame(() => requestAnimationFrame(() => appEl.classList.add("is-ready")));

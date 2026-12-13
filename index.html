@@ -31,25 +31,217 @@
       <header class="topbar">
         <p class="brand">Good Enough</p>
         <div class="topbar-tools">
-          <label class="vision-picker">
-            <span class="visually-hidden">Colour vision</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path
-                d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-              <circle cx="12" cy="12" r="3" fill="currentColor" />
-            </svg>
-            <select id="vision" title="Colours for colour vision deficiency">
-              <option value="standard">Standard colours</option>
-              <option value="protan">Protanopia (red-blind)</option>
-              <option value="deutan">Deuteranopia (green-blind)</option>
-              <option value="tritan">Tritanopia (blue-blind)</option>
-              <option value="mono">Monochromacy (no colour)</option>
-            </select>
-          </label>
+          <div class="vision">
+            <button
+              class="vision-button"
+              id="vision-button"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="vision-menu"
+              aria-label="Colour vision: Standard colours"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <circle cx="12" cy="12" r="3" fill="currentColor" />
+              </svg>
+              <span class="vision-label" id="vision-label"
+                >Standard colours</span
+              >
+              <svg
+                class="vision-chevron"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 9l6 6 6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <ul
+              class="vision-menu"
+              id="vision-menu"
+              role="listbox"
+              tabindex="-1"
+              aria-label="Colour vision"
+              hidden
+            >
+              <li
+                class="vision-option"
+                id="vision-standard"
+                role="option"
+                data-vision="standard"
+                aria-selected="false"
+              >
+                <span class="swatches" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span>
+                  <span class="vision-option-name">Standard colours</span>
+                  <span class="vision-option-hint"
+                    >The app's usual palette</span
+                  >
+                </span>
+                <svg
+                  class="vision-check"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </li>
+              <li
+                class="vision-option"
+                id="vision-protan"
+                role="option"
+                data-vision="protan"
+                aria-selected="false"
+              >
+                <span class="swatches" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span>
+                  <span class="vision-option-name">Protanopia</span>
+                  <span class="vision-option-hint">Red-blind</span>
+                </span>
+                <svg
+                  class="vision-check"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </li>
+              <li
+                class="vision-option"
+                id="vision-deutan"
+                role="option"
+                data-vision="deutan"
+                aria-selected="false"
+              >
+                <span class="swatches" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span>
+                  <span class="vision-option-name">Deuteranopia</span>
+                  <span class="vision-option-hint">Green-blind</span>
+                </span>
+                <svg
+                  class="vision-check"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </li>
+              <li
+                class="vision-option"
+                id="vision-tritan"
+                role="option"
+                data-vision="tritan"
+                aria-selected="false"
+              >
+                <span class="swatches" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span>
+                  <span class="vision-option-name">Tritanopia</span>
+                  <span class="vision-option-hint">Blue-blind</span>
+                </span>
+                <svg
+                  class="vision-check"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </li>
+              <li
+                class="vision-option"
+                id="vision-mono"
+                role="option"
+                data-vision="mono"
+                aria-selected="false"
+              >
+                <span class="swatches" aria-hidden="true"
+                  ><span></span><span></span><span></span
+                ></span>
+                <span>
+                  <span class="vision-option-name">Monochromacy</span>
+                  <span class="vision-option-hint">No colour</span>
+                </span>
+                <svg
+                  class="vision-check"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12.5l4.5 4.5L19 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </li>
+            </ul>
+          </div>
           <button
             class="icon-button"
             id="theme-toggle"
