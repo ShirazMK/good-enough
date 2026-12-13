@@ -81,4 +81,9 @@ tests/                  unit tests for the rules
 npm install
 npm run watch    # compiles TypeScript from src/ to js/ on every save
 npm test         # builds and runs the unit tests
-npm run
+npm run format   # formats the code with Prettier
+```
+
+## License
+
+[MIT](LICENSE) © 2026 Chiraz Mejhed
