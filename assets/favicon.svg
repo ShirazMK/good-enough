@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- An infinity sign: coral = focus, amber = extra time -->
+  <rect width="64" height="64" rx="14" fill="#17162a" />
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <!-- pathLength="100" lets the dash lengths below work as percentages -->
+    <path pathLength="100" stroke="#ffd166"
+      d="M32 32 C25 20 9 18 9 32 C9 46 25 44 32 32 C39 20 55 18 55 32 C55 46 39 44 32 32" />
+    <path pathLength="100" stroke="#ff8a5b" stroke-dasharray="76 100"
+      d="M32 32 C25 20 9 18 9 32 C9 46 25 44 32 32 C39 20 55 18 55 32 C55 46 39 44 32 32" />
+  </g>
+</svg>
