@@ -45,6 +45,52 @@
   color-scheme: light;
 }
 
+/* ===== Colour-blind palettes =====
+   Only focus, break and extra change; the page colours stay.
+   Each set was checked with a colour vision simulator (Machado 2009):
+   the three colours stay clearly apart for that type of vision, and
+   still pass contrast on the page, the cards and the buttons. */
+
+/* Red-green (protanopia, deuteranopia): orange, blue, and a neutral */
+[data-vision="protan"][data-theme="dark"],
+[data-vision="deutan"][data-theme="dark"] {
+  --focus: #ffa64d;
+  --break: #6cb4ff;
+  --extra: #f2f2f2;
+}
+[data-vision="protan"][data-theme="light"],
+[data-vision="deutan"][data-theme="light"] {
+  --focus: #9c4800;
+  --break: #1f5fae;
+  --extra: #222222;
+}
+
+/* Blue-yellow (tritanopia): red, teal, pink */
+[data-vision="tritan"][data-theme="dark"] {
+  --focus: #ff7a7a;
+  --break: #4fd6d6;
+  --extra: #ffb8e0;
+}
+[data-vision="tritan"][data-theme="light"] {
+  --focus: #b3262e;
+  --break: #00666b;
+  --extra: #8a2a6e;
+}
+
+/* No colour (monochromacy): three clearly different greys */
+[data-vision="mono"][data-theme="dark"] {
+  --focus: #ffffff;
+  --break: #7c7c7c;
+  --extra: #bdbdbd;
+  --on-color: #111111;
+}
+[data-vision="mono"][data-theme="light"] {
+  --focus: #000000;
+  --break: #5e5e5e;
+  --extra: #333333;
+  --on-color: #ffffff;
+}
+
 /* The current colour: coral normally, amber during extra time */
 .app {
   --current: var(--focus);
@@ -92,6 +138,64 @@ p {
   justify-content: space-between;
   margin-bottom: 2rem;
 }
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* The colour vision list: an eye icon inside a rounded box */
+.vision-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  padding: 0 0.4rem 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  color: var(--muted);
+}
+.vision-picker:hover {
+  color: var(--text);
+}
+.vision-picker:focus-within {
+  outline: 3px solid var(--current);
+  outline-offset: 3px;
+}
+.vision-picker select {
+  max-width: 13.5rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.vision-picker select:focus {
+  outline: none; /* the outline goes around the whole box instead */
+}
+.vision-picker option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* On narrow screens the list shows a shorter part of its label */
+@media (max-width: 480px) {
+  .vision-picker select {
+    max-width: 6.5rem;
+  }
+}
+
+/* Read by screen readers, invisible on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .icon-button {
   display: grid;
   place-items: center;
