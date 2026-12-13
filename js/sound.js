@@ -19,6 +19,9 @@ export function unlockAudio() {
 export function chime(kind) {
     if (!audio)
         return;
+    // Some browsers suspend audio again while the tab sits in the background
+    if (audio.state === "suspended")
+        void audio.resume();
     const notes = kind === "focus-end" ? [659, 784, 988] : [784, 659]; // frequencies in Hz
     const start = audio.currentTime;
     notes.forEach((frequency, i) => {

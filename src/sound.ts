@@ -18,6 +18,8 @@ export function unlockAudio(): void {
 /** Rising notes when a session ends, falling notes when a break ends. */
 export function chime(kind: "focus-end" | "break-end"): void {
   if (!audio) return;
+  // Some browsers suspend audio again while the tab sits in the background
+  if (audio.state === "suspended") void audio.resume();
   const notes = kind === "focus-end" ? [659, 784, 988] : [784, 659]; // frequencies in Hz
   const start = audio.currentTime;
 

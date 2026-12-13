@@ -53,7 +53,7 @@ ringProgressEl.style.strokeDasharray = String(RING_LENGTH);
 const MINUTE = 60 * 1000; // one minute in milliseconds
 
 // The lengths a user can choose. "as const" makes the list read-only.
-const SESSION_PRESETS = [25, 35, 50, 60, 75, 90] as const;
+const SESSION_PRESETS = [0.5, 35, 50, 60, 75, 90] as const;
 const STORAGE_KEY = "good-enough:session";
 
 const END_MESSAGES = [
@@ -256,6 +256,7 @@ function changeBreak(delta: number): void {
 }
 
 function primaryAction(): void {
+  unlockAudio(); // a click or Space press: the browser now allows sound
   switch (phase) {
     case "idle":
     case "break-done":
