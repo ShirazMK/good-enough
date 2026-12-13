@@ -14,7 +14,7 @@ I'm a perfectionist. Normal Pomodoro timers interrupt me exactly when I'm one st
 
 - [x] Countdown timer that stays accurate even in background tabs
 - [x] Session lengths from 25 to 90 minutes, remembered between visits
-- [x] Progress ring that fills up as you work
+- [x] A wave that slides back and forth and recedes as the time runs out
 - [x] Limited pauses (one per 25 minutes, 3 minutes each) that resume by themselves
 - [x] "Just one more step": +5 / +10 minutes from a limited budget, with messages that get sassier
 - [x] Breaks that grow with the time you actually worked
@@ -25,7 +25,7 @@ I'm a perfectionist. Normal Pomodoro timers interrupt me exactly when I'm one st
 - [x] Dark mode and a soft green light mode, following your system setting by default
 - [x] Colour-blind palettes (protanopia, deuteranopia, tritanopia, monochromacy), checked with a colour vision simulator
 - [x] Keyboard shortcuts: Space to start or pause, R to reset
-- [x] "Why these limits?" section with links to the research
+- [x] "Why this rhythm?" pop-up with links to the research
 - [x] Unit tests for the rules
 
 ## The rules
@@ -68,7 +68,7 @@ TypeScript · HTML · CSS · Web Audio API · Notifications API · Web Workers �
 
 ```
 index.html              page structure
-css/style.css           styles (coral = focus, mint = break, amber = extra time)
+css/style.css           styles (pink = focus, teal = break, gold = extra time)
 src/main.ts             timer, state machine and user interface
 src/budget.ts           the rules: extra time, pauses, break length
 src/storage.ts          today's stats in localStorage
