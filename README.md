@@ -4,25 +4,34 @@
 
 🌐 **Live:** https://shirazmk.github.io/good-enough
 
-![Good Enough timer](assets/Screenshot%202026-11-30%20014628_edited.png)
+![Good Enough: the timer over a full-page beach](assets/after.png)
 
 ## Why I built it
 
 I'm a perfectionist. Normal Pomodoro timers interrupt me exactly when I'm one step away from finishing, and without a timer I never stop polishing. So I built a timer that is flexible, but only a little, and never forever.
 
+## Before and after
+
+The timer used to be a ring next to a side panel. Now the whole page is a beach: the water is the time you have left, and the tide goes out as the session runs down.
+
+| Before | After |
+|---|---|
+| ![The old design: a progress ring with a side panel](assets/before.png) | ![The new design: waves over the whole page](assets/after.png) |
+
 ## Features
 
 - [x] Countdown timer that stays accurate even in background tabs
 - [x] Session lengths from 25 to 90 minutes, remembered between visits
-- [x] A wave that slides back and forth and recedes as the time runs out
+- [x] A full-page beach: waves surge in and out, bubbles rise, and the tide goes out as the time runs down, uncovering the sand
 - [x] Limited pauses (one per 25 minutes, 3 minutes each) that resume by themselves
 - [x] "Just one more step": +5 / +10 minutes from a limited budget, with messages that get sassier
 - [x] Breaks that grow with the time you actually worked
 - [x] Adjustable break length with a friendly, research-based hint
 - [x] Today's stats: sessions, focus time, extra time and pauses
+- [x] Session settings, budget and stats in a drawer that slides in from the top bar
 - [x] A soft chime when a session or break ends
 - [x] A notification that pops up over other tabs and apps when a session or break ends
-- [x] Dark mode and a soft green light mode, following your system setting by default
+- [x] Deep purple dark mode and a soft lavender light mode (palette from #845EC2), following your system setting by default
 - [x] Colour-blind palettes (protanopia, deuteranopia, tritanopia, monochromacy), checked with a colour vision simulator
 - [x] Keyboard shortcuts: Space to start or pause, R to reset
 - [x] "Why this rhythm?" pop-up with links to the research
@@ -55,6 +64,7 @@ I'm a perfectionist. Normal Pomodoro timers interrupt me exactly when I'm one st
 
 - **End-time timer:** instead of counting down second by second, the app stores *when* the session ends and calculates the time left on every tick. It stays accurate when the browser slows down background tabs, and adding time is just `endTime += minutes`.
 - **A clock in a Web Worker:** browsers slow down timers in hidden tabs (Chrome: down to once a minute), which would make the chime and notification late. Timers inside a Web Worker aren't slowed down like that, so a tiny worker does the ticking.
+- **The beach is pure CSS and SVG:** three copies of one wave shape, each sliding side to side (`transform`) and surging up and down (`translate`) at its own speed. `main.ts` only sets one variable, `--level`, from 1 (full session left) to 0, and the water slides down to match. Foam is a `drop-shadow` along the crests, and people who prefer reduced motion get still water.
 - **Colour palettes as CSS variables:** the theme (`data-theme`) and the colour vision choice (`data-vision`) are attributes on `<html>`. Each combination only overrides a few variables like `--focus` and `--break`, and the whole page follows.
 - **State machine:** the app is always in exactly one phase (`idle`, `focus`, `paused`, `focus-done`, `break`, `break-done`), and `render()` draws the screen from that state.
 - **Rules as pure functions** in `src/budget.ts`, separate from the user interface and covered by unit tests.
