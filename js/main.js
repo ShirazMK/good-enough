@@ -18,8 +18,7 @@ const presetsEl = $("#presets");
 const messageEl = $("#message");
 const primaryButton = $("#primary");
 const resetButton = $("#reset");
-const ringProgressEl = $("#ring-progress");
-const ringExtraEl = $("#ring-extra");
+const tideEl = $("#tide");
 const extendBoxEl = $("#extend");
 const extendButtons = [
     ...document.querySelectorAll("[data-extend]"),
@@ -37,9 +36,6 @@ const breakValueEl = $("#break-value");
 const breakHintEl = $("#break-hint");
 const breakLessButton = $("#break-less");
 const breakMoreButton = $("#break-more");
-// The circle's circumference: 2 × π × radius (r = 88 in the HTML)
-const RING_LENGTH = 2 * Math.PI * 88;
-ringProgressEl.style.strokeDasharray = String(RING_LENGTH);
 // ===== Settings =====
 const MINUTE = 60 * 1000; // one minute in milliseconds
 // The lengths a user can choose. "as const" makes the list read-only.
@@ -62,10 +58,14 @@ const statFocusEl = $("#stat-focus");
 const statExtraEl = $("#stat-extra");
 const statPausesEl = $("#stat-pauses");
 const themeToggleButton = $("#theme-toggle");
+const panelEl = $("#panel");
+const panelToggleButton = $("#panel-toggle");
+const panelCloseButton = $("#panel-close");
 const visionButton = $("#vision-button");
 const visionLabel = $("#vision-label");
 const visionMenu = $("#vision-menu");
 const whyEl = $("#why");
+const whyCloseButton = $("#why-close");
 const whyLink = $("#why-link");
 // Picks a random item from a list
 function pick(list) {
@@ -356,12 +356,8 @@ function render() {
     else {
         subTimeEl.textContent = "";
     }
-    ringProgressEl.style.strokeDashoffset = String(RING_LENGTH * (1 - progress()));
-    // The amber zone: the part of the ring that came from extensions
-    const isBreakPhase = phase === "break" || phase === "break-done";
-    const extraFraction = isBreakPhase ? 0 : extensionUsed / workedMinutes();
-    ringExtraEl.style.strokeDasharray = `${RING_LENGTH * extraFraction} ${RING_LENGTH}`;
-    ringExtraEl.style.strokeDashoffset = String(-RING_LENGTH * (1 - extraFraction));
+    // The wave: full at the start, it recedes as the time runs out
+    tideEl.style.setProperty("--level", String(1 - progress()));
     // In overtime, everything turns amber
     const inOvertime = phase === "focus" && progress() > sessionMinutes / workedMinutes();
     appEl.classList.toggle("in-overtime", inOvertime);
@@ -442,6 +438,9 @@ function setupKeyboard() {
         // Ignore held-down keys and combinations like Ctrl+R (reload)
         if (event.repeat || event.ctrlKey || event.metaKey || event.altKey)
             return;
+        // A pop-up or the drawer is open: Space and R belong to it, not to the timer
+        if (whyEl.open || panelEl.open)
+            return;
         // A button reached with Tab: let it handle Space itself
         const target = event.target;
         if (usingKeyboard && target.closest("button, a, input, textarea"))
@@ -468,9 +467,33 @@ startTicking();
 setupTheme(themeToggleButton);
 setupVision(visionButton, visionLabel, visionMenu);
 setupKeyboard();
-// Turn on the ring animation after the first frame has been drawn
+// Turn on the wave animation after the first frame has been drawn
 requestAnimationFrame(() => requestAnimationFrame(() => appEl.classList.add("is-ready")));
-// "Why this rhythm?" opens the research section and scrolls to it
-whyLink.addEventListener("click", () => {
-    whyEl.open = true;
+// Closes a pop-up when the click lands outside its box, on the dark area.
+// (Clicks on its own padding also have the dialog as their target,
+// so the position is what tells them apart.)
+function closeOnClickOutside(dialog) {
+    dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog)
+            return;
+        const box = dialog.getBoundingClientRect();
+        const inside = event.clientX >= box.left &&
+            event.clientX <= box.right &&
+            event.clientY >= box.top &&
+            event.clientY <= box.bottom;
+        if (!inside)
+            dialog.close();
+    });
+}
+// "Why this rhythm?" opens the research in a pop-up window.
+// Escape closes it (built into <dialog>), and so do the × and a click outside.
+whyLink.addEventListener("click", (event) => {
+    event.preventDefault(); // stay where we are, no jump to #why
+    whyEl.showModal();
 });
+whyCloseButton.addEventListener("click", () => whyEl.close());
+// The session drawer: settings, budget and today's stats, from the top bar
+panelToggleButton.addEventListener("click", () => panelEl.showModal());
+panelCloseButton.addEventListener("click", () => panelEl.close());
+closeOnClickOutside(panelEl);
+closeOnClickOutside(whyEl);
