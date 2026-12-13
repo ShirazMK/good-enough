@@ -39,7 +39,7 @@ const breakMoreButton = $("#break-more");
 // ===== Settings =====
 const MINUTE = 60 * 1000; // one minute in milliseconds
 // The lengths a user can choose. "as const" makes the list read-only.
-const SESSION_PRESETS = [1, 25, 35, 50, 60, 75, 90];
+const SESSION_PRESETS = [25, 35, 50, 60, 75, 90];
 const STORAGE_KEY = "good-enough:session";
 const END_MESSAGES = [
     "Good enough. Ship it.",

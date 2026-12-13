@@ -520,11 +520,15 @@ p {
    It is wider than the window, so it can slide without showing its ends. */
 .wave {
   --crest: clamp(3rem, 11vh, 7rem);
+  --lift: 0vh; /* how much higher this layer sits than the front one */
+  /* The water reaches 25vh below the window, so when a wave surges up
+     its bottom edge never comes into view */
+  --below: 25vh;
   position: absolute;
-  bottom: 0;
+  bottom: calc(var(--lift) - var(--below));
   left: -15%;
   width: 130%;
-  height: 100%;
+  height: calc(100% + var(--below));
   display: flex;
   flex-direction: column;
   /* Two movements at once: side to side (slosh), and rushing up the
@@ -554,7 +558,7 @@ p {
 /* Back to front: lighter, slower layers behind; the phase colour in front */
 .wave-back {
   color: var(--wave-back);
-  bottom: 7vh;
+  --lift: 7vh;
   opacity: 0.5;
   --slosh-time: 9s;
   --slosh-delay: -3s;
@@ -564,7 +568,7 @@ p {
 }
 .wave-middle {
   color: var(--wave-middle);
-  bottom: 3.5vh;
+  --lift: 3.5vh;
   opacity: 0.6;
   --slosh-time: 6.5s;
   --slosh-delay: -1s;
