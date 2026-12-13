@@ -13,6 +13,8 @@ import { loadStats, saveStats, todayKey } from "./storage.js";
 
 import { unlockAudio, chime } from "./sound.js";
 
+import { askToNotify, notify } from "./notify.js";
+
 import { setupTheme } from "./theme.js";
 // ===== Find elements on the page =====
 function $<T extends Element>(selector: string): T {
@@ -257,6 +259,7 @@ function changeBreak(delta: number): void {
 
 function primaryAction(): void {
   unlockAudio(); // a click or Space press: the browser now allows sound
+  askToNotify(); // asks once; the browser remembers the answer
   switch (phase) {
     case "idle":
     case "break-done":
@@ -447,13 +450,31 @@ function tick(): void {
   if (phase === "focus" && now >= endTime) {
     finishFocus();
     chime("focus-end");
+    notify("Session done ⏱️", messageEl.textContent ?? "Break time.");
   } else if (phase === "break" && now >= endTime) {
     finishBreak();
     chime("break-end");
+    notify("Break's over ☕", "Ready for the next one?");
   } else if (phase === "paused" && now >= pauseEndsAt) {
     resume(true); // the 3 minutes are over
   } else {
     render();
+  }
+}
+
+// ===== The clock that calls tick() =====
+// Browsers slow down timers in hidden tabs (Chrome: down to once a minute),
+// which would make the end chime and notification late. Timers inside a
+// Web Worker are not slowed down like that, so a tiny worker does the ticking.
+function startTicking(): void {
+  try {
+    const code = "setInterval(() => postMessage(0), 250);";
+    const url = URL.createObjectURL(
+      new Blob([code], { type: "text/javascript" }),
+    );
+    new Worker(url).addEventListener("message", tick);
+  } catch {
+    setInterval(tick, 250); // no workers: fall back to a normal timer
   }
 }
 
@@ -497,7 +518,7 @@ breakLessButton.addEventListener("click", () => changeBreak(-1));
 breakMoreButton.addEventListener("click", () => changeBreak(1));
 buildPresets();
 render();
-setInterval(tick, 250);
+startTicking();
 setupTheme(themeToggleButton);
 setupKeyboard();
 
