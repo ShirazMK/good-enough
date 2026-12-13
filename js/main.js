@@ -1,6 +1,7 @@
 import { PAUSE_MAX_MINUTES, SHOW_EXTEND_BEFORE_END_MINUTES, extensionBudget, pauseBudget, breakLength, compareBreak, BREAK_MIN, BREAK_MAX, } from "./budget.js";
 import { loadStats, saveStats, todayKey } from "./storage.js";
 import { unlockAudio, chime } from "./sound.js";
+import { askToNotify, notify } from "./notify.js";
 import { setupTheme } from "./theme.js";
 // ===== Find elements on the page =====
 function $(selector) {
@@ -227,6 +228,7 @@ function changeBreak(delta) {
 }
 function primaryAction() {
     unlockAudio(); // a click or Space press: the browser now allows sound
+    askToNotify(); // asks once; the browser remembers the answer
     switch (phase) {
         case "idle":
         case "break-done":
@@ -393,16 +395,32 @@ function tick() {
     if (phase === "focus" && now >= endTime) {
         finishFocus();
         chime("focus-end");
+        notify("Session done ⏱️", messageEl.textContent ?? "Break time.");
     }
     else if (phase === "break" && now >= endTime) {
         finishBreak();
         chime("break-end");
+        notify("Break's over ☕", "Ready for the next one?");
     }
     else if (phase === "paused" && now >= pauseEndsAt) {
         resume(true); // the 3 minutes are over
     }
     else {
         render();
+    }
+}
+// ===== The clock that calls tick() =====
+// Browsers slow down timers in hidden tabs (Chrome: down to once a minute),
+// which would make the end chime and notification late. Timers inside a
+// Web Worker are not slowed down like that, so a tiny worker does the ticking.
+function startTicking() {
+    try {
+        const code = "setInterval(() => postMessage(0), 250);";
+        const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+        new Worker(url).addEventListener("message", tick);
+    }
+    catch {
+        setInterval(tick, 250); // no workers: fall back to a normal timer
     }
 }
 // ===== Keyboard shortcuts: Space = big button, R = reset =====
@@ -442,7 +460,7 @@ breakLessButton.addEventListener("click", () => changeBreak(-1));
 breakMoreButton.addEventListener("click", () => changeBreak(1));
 buildPresets();
 render();
-setInterval(tick, 250);
+startTicking();
 setupTheme(themeToggleButton);
 setupKeyboard();
 // Turn on the ring animation after the first frame has been drawn
