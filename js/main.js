@@ -3,6 +3,7 @@ import { loadStats, saveStats, todayKey } from "./storage.js";
 import { unlockAudio, chime } from "./sound.js";
 import { askToNotify, notify } from "./notify.js";
 import { setupTheme } from "./theme.js";
+import { setupVision } from "./vision.js";
 // ===== Find elements on the page =====
 function $(selector) {
     const element = document.querySelector(selector);
@@ -61,6 +62,7 @@ const statFocusEl = $("#stat-focus");
 const statExtraEl = $("#stat-extra");
 const statPausesEl = $("#stat-pauses");
 const themeToggleButton = $("#theme-toggle");
+const visionSelect = $("#vision");
 const whyEl = $("#why");
 const whyLink = $("#why-link");
 // Picks a random item from a list
@@ -462,6 +464,7 @@ buildPresets();
 render();
 startTicking();
 setupTheme(themeToggleButton);
+setupVision(visionSelect);
 setupKeyboard();
 // Turn on the ring animation after the first frame has been drawn
 requestAnimationFrame(() => requestAnimationFrame(() => appEl.classList.add("is-ready")));
