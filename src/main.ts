@@ -16,6 +16,8 @@ import { unlockAudio, chime } from "./sound.js";
 import { askToNotify, notify } from "./notify.js";
 
 import { setupTheme } from "./theme.js";
+
+import { setupVision } from "./vision.js";
 // ===== Find elements on the page =====
 function $<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -78,6 +80,7 @@ const statFocusEl = $<HTMLElement>("#stat-focus");
 const statExtraEl = $<HTMLElement>("#stat-extra");
 const statPausesEl = $<HTMLElement>("#stat-pauses");
 const themeToggleButton = $<HTMLButtonElement>("#theme-toggle");
+const visionSelect = $<HTMLSelectElement>("#vision");
 const whyEl = $<HTMLDetailsElement>("#why");
 const whyLink = $<HTMLAnchorElement>("#why-link");
 // Picks a random item from a list
@@ -520,6 +523,7 @@ buildPresets();
 render();
 startTicking();
 setupTheme(themeToggleButton);
+setupVision(visionSelect);
 setupKeyboard();
 
 // Turn on the ring animation after the first frame has been drawn
