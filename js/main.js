@@ -1,6 +1,6 @@
 import { PAUSE_MAX_MINUTES, SHOW_EXTEND_BEFORE_END_MINUTES, extensionBudget, pauseBudget, breakLength, compareBreak, BREAK_MIN, BREAK_MAX, } from "./budget.js";
 import { loadStats, saveStats, todayKey } from "./storage.js";
-import { chime } from "./sound.js";
+import { unlockAudio, chime } from "./sound.js";
 import { setupTheme } from "./theme.js";
 // ===== Find elements on the page =====
 function $(selector) {
@@ -41,7 +41,7 @@ ringProgressEl.style.strokeDasharray = String(RING_LENGTH);
 // ===== Settings =====
 const MINUTE = 60 * 1000; // one minute in milliseconds
 // The lengths a user can choose. "as const" makes the list read-only.
-const SESSION_PRESETS = [25, 35, 50, 60, 75, 90];
+const SESSION_PRESETS = [0.5, 35, 50, 60, 75, 90];
 const STORAGE_KEY = "good-enough:session";
 const END_MESSAGES = [
     "Good enough. Ship it.",
@@ -226,6 +226,7 @@ function changeBreak(delta) {
     render();
 }
 function primaryAction() {
+    unlockAudio(); // a click or Space press: the browser now allows sound
     switch (phase) {
         case "idle":
         case "break-done":
