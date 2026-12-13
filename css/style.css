@@ -1,47 +1,55 @@
 /* ===== Colours and font, stored in CSS variables ===== */
 :root {
-  --bg: #17162a;
-  --surface: #211f38;
-  --text: #f4f1fa;
-  --muted: #a9a6c2;
-  --line: #34314f;
-  --focus: #ff8a5b;
-  /* coral = focus */
-  --break: #7dd3a8;
-  /* mint = break */
-  --extra: #ffd166;
-  /* amber = extra time */
-  --on-color: #17162a;
+  --bg: #1b1530;
+  --surface: #251d3f;
+  --text: #f6f0ff;
+  --muted: #b3a6cc;
+  --line: #3a2f5c;
+  --focus: #ff6f91;
+  --break: #00c9a7;
+  --extra: #ffc75f;
+  --on-color: #1b1530;
   --font: "Manrope", "Segoe UI", system-ui, sans-serif;
 }
 
-/* ===== Dark theme ===== */
+/* ===== Dark theme: deep purple (palette from #845EC2) ===== */
 [data-theme="dark"] {
-  --bg: #17162a;
-  --surface: #211f38;
-  --track: #2b2946;
-  --text: #f4f1fa;
-  --muted: #a9a6c2;
-  --line: #34314f;
-  --focus: #ff8a5b; /* coral = focus */
-  --break: #7dd3a8; /* mint = break */
-  --extra: #ffd166; /* amber = extra time */
-  --on-color: #17162a;
+  --bg: #1b1530;
+  --surface: #251d3f;
+  --track: #322853;
+  --text: #f6f0ff;
+  --muted: #b3a6cc;
+  --line: #3a2f5c;
+  --focus: #ff6f91; /* pink = focus */
+  --break: #00c9a7; /* teal = break */
+  --extra: #ffc75f; /* gold = extra time */
+  --on-color: #1b1530;
+  /* The wave: two decorative back layers, the front one shows the phase */
+  --wave-back: #845ec2;
+  --wave-middle: #d65db1;
+  --wave-front-strength: 55%;
+  --foam: rgb(255 255 255 / 0.45);
+  --sand: color-mix(in oklab, #ffc75f 30%, #1b1530);
   color-scheme: dark;
 }
 
-/* ===== Light theme: pale green, easier on the eyes than white ===== */
+/* ===== Light theme: soft lavender, easier on the eyes than white ===== */
 [data-theme="light"] {
-  --bg: #d9e1d3; /* the pale see-through green, as it looks on white */
-  --surface: #e9eee5;
-  --track: #c5d1bc;
-  --text: #1a2716;
-  --muted: #475742;
-  --line: #c2cdb9;
-  --focus: #a63d17; /* deep coral, readable on sage */
-  --break: #166a5c; /* deep teal, stands apart from the green background */
-  --extra: #7d5300; /* deep amber */
-  --on-color: #f3f6ef;
+  --bg: #e4dcef;
+  --surface: #efe9f6;
+  --track: #d6cbe6;
+  --text: #2a1f3d;
+  --muted: #5e5370;
+  --line: #d3c8e3;
+  --focus: #b0305e; /* deep pink, readable on lavender */
+  --break: #006b5e; /* deep teal */
+  --extra: #7d5b00; /* deep gold */
+  --on-color: #fcf7ff;
+  --wave-back: #c9b6e4;
+  --wave-middle: #e7a9d6;
+  --wave-front-strength: 42%;
+  --foam: rgb(255 255 255 / 0.75);
+  --sand: color-mix(in oklab, #ffc75f 55%, #e4dcef);
   color-scheme: light;
 }
 
@@ -55,14 +63,14 @@
 
 /* Standard colours, for the menu preview while another palette is on */
 [data-theme="dark"] [data-vision="standard"] {
-  --focus: #ff8a5b;
-  --break: #7dd3a8;
-  --extra: #ffd166;
+  --focus: #ff6f91;
+  --break: #00c9a7;
+  --extra: #ffc75f;
 }
 [data-theme="light"] [data-vision="standard"] {
-  --focus: #a63d17;
-  --break: #166a5c;
-  --extra: #7d5300;
+  --focus: #b0305e;
+  --break: #006b5e;
+  --extra: #7d5b00;
 }
 
 /* Red-green (protanopia, deuteranopia): orange, blue, and a neutral */
@@ -113,7 +121,7 @@
   --on-color: #ffffff;
 }
 
-/* The current colour: coral normally, amber during extra time */
+/* The current colour: pink normally, gold during extra time, teal on breaks */
 .app {
   --current: var(--focus);
 }
@@ -129,6 +137,37 @@
 /* ===== Base ===== */
 * {
   box-sizing: border-box;
+}
+
+/* ===== Scrollbars: thin, rounded, in the theme's colours =====
+   (page, drawer and pop-up). The first two lines are the standard way;
+   the ::-webkit- rules round the bar in browsers that support them. */
+html,
+.drawer,
+.why {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+
+/* Smooth scrolling, unless the user asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -426,66 +465,286 @@ p {
   color: var(--muted);
 }
 
-/* ===== Progress ring ===== */
-.ring-wrap {
-  position: relative;
-  width: min(23rem, 82vw);
-  aspect-ratio: 1;
-  /* always a perfect square */
+/* ===== The beach (instead of a ring) =====
+   Fixed behind the whole page, so it always fills the window and
+   resizes with it. vh units tie its sizes to the window height. */
+.ocean {
+  --level: 1; /* 1 = the whole session left, 0 = time's up (set by main.ts) */
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none; /* clicks go through to the page */
 }
 
-.ring {
+/* Everything else sits above the beach; the top bar above the rest,
+   so the colour vision menu can open over the timer */
+.app > :not(.ocean, dialog) {
+  position: relative;
+  z-index: 1;
+}
+.app > .topbar {
+  z-index: 2;
+}
+
+/* The sand at the bottom, uncovered as the tide goes out */
+.sand {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(4rem, 14vh, 9rem);
+  color: var(--sand);
+}
+.sand svg {
+  display: block;
   width: 100%;
   height: 100%;
-  transform: rotate(-90deg);
-  /* start drawing at 12 o'clock, not at 3 */
+  transform: scale(-1, -1); /* a dune: flipped and mirrored */
+}
+.sand path {
+  fill: currentColor;
 }
 
-.ring circle {
-  fill: none;
-  stroke-width: 10;
+/* The water: it slides down as the time runs out. At the end it sits
+   below the sand, and only the edge of the waves washes on the shore. */
+.tide-water {
+  position: absolute;
+  inset: auto 0 0;
+  height: 72vh;
+  transform: translateY(calc((1 - var(--level)) * 84vh));
+}
+.app.is-ready .tide-water {
+  transition: transform 0.4s linear; /* smooth, but no sweep on page load */
 }
 
-.ring-track {
-  stroke: var(--track);
+/* One wave layer: the curved top (the SVG) over a solid block of water.
+   It is wider than the window, so it can slide without showing its ends. */
+.wave {
+  --crest: clamp(3rem, 11vh, 7rem);
+  position: absolute;
+  bottom: 0;
+  left: -15%;
+  width: 130%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Two movements at once: side to side (slosh), and rushing up the
+     beach and sliding back (surge). Each layer has its own timing. */
+  animation:
+    slosh var(--slosh-time) ease-in-out var(--slosh-delay) infinite alternate,
+    surge var(--surge-time) var(--surge-delay) infinite;
+}
+.wave::after {
+  content: "";
+  flex: 1;
+  margin-top: -1px; /* no hairline gap between the curve and the block */
+  background: currentColor;
+}
+.wave svg {
+  display: block;
+  width: 100%;
+  height: var(--crest);
+  margin-top: calc(-1 * var(--crest)); /* the curve sits on the water line */
+  transform: scaleY(-1); /* the shape was made for a page top: flip it */
+  overflow: visible;
+}
+.wave path {
+  fill: currentColor;
 }
 
-.ring-progress {
-  stroke: var(--current);
-  stroke-linecap: round;
+/* Back to front: lighter, slower layers behind; the phase colour in front */
+.wave-back {
+  color: var(--wave-back);
+  bottom: 7vh;
+  opacity: 0.5;
+  --slosh-time: 9s;
+  --slosh-delay: -3s;
+  --surge-time: 8s;
+  --surge-delay: -5s;
+  --reach: 4vh;
+}
+.wave-middle {
+  color: var(--wave-middle);
+  bottom: 3.5vh;
+  opacity: 0.6;
+  --slosh-time: 6.5s;
+  --slosh-delay: -1s;
+  --surge-time: 7s;
+  --surge-delay: -2.5s;
+  --reach: 6vh;
+}
+.wave-middle svg {
+  transform: scale(-1, -1); /* mirrored, so the layers don't line up */
+}
+.wave-front {
+  color: color-mix(
+    in oklab,
+    var(--current) var(--wave-front-strength),
+    var(--bg)
+  );
+  --slosh-time: 4.5s;
+  --slosh-delay: 0s;
+  --surge-time: 6s;
+  --surge-delay: 0s;
+  --reach: 8vh;
 }
 
-.app[data-phase="paused"] .ring-progress {
-  stroke: var(--muted);
+/* Foam: a white edge along the crests. The SVG is flipped, so a shadow
+   pushed down in its own space shows up above the curve on screen. */
+.wave-front svg {
+  filter: drop-shadow(0 5px 0 var(--foam));
+}
+.wave-middle svg {
+  filter: drop-shadow(0 3px 0 var(--foam));
 }
 
-/* Animate smoothly, but only after the first draw (no sweep on page load) */
-.app.is-ready .ring-progress {
-  transition:
-    stroke-dashoffset 0.3s linear,
-    stroke 0.4s ease;
+/* Back and forth, like waves on a beach */
+@keyframes slosh {
+  from {
+    transform: translateX(-9%);
+  }
+  to {
+    transform: translateX(9%);
+  }
 }
 
-/* Put the time in the middle of the ring */
-.ring-center {
+/* In and out, like waves on a shore: a quick rush up the beach,
+   then a slower slide back. Uses "translate", so it adds to "transform". */
+@keyframes surge {
+  0%,
+  100% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  35% {
+    translate: 0 calc(-1 * var(--reach));
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* Bubbles rising through the water, wobbling a little */
+.bubbles {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+}
+.bubbles span {
+  position: absolute;
+  left: var(--x);
+  bottom: -5%;
+  width: var(--size);
+  height: var(--size);
+  border: 1.5px solid var(--foam);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--foam), transparent 60%);
+  opacity: 0;
+  animation: rise var(--duration) linear var(--delay) infinite;
+}
+@keyframes rise {
+  0% {
+    bottom: -5%;
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(12px);
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    bottom: 95%;
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+}
+
+/* Paused: the sea stands still and turns grey */
+.app[data-phase="paused"] .wave,
+.app[data-phase="paused"] .bubbles span {
+  animation-play-state: paused;
+}
+.app[data-phase="paused"] .wave-front {
+  color: color-mix(in oklab, var(--muted) 45%, var(--bg));
+}
+
+/* Respect "reduce motion": no sliding, no bubbles; only the level changes */
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+  .bubbles {
+    display: none;
+  }
+}
+
+/* The time, big and in the middle, readable on the water */
+.clock {
+  display: grid;
+  place-items: center;
+  min-height: clamp(11rem, 34vh, 20rem);
+}
+.clock-center {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+}
+.timer {
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--bg) 75%, transparent);
 }
 
 /* ===== Two-column layout ===== */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 21rem;
-  /* timer takes the space, panel is 21rem */
-  gap: 2rem;
-  align-items: start;
+  justify-items: center; /* the timer alone, in the middle of the beach */
 }
 
 /* ===== Side panel ===== */
+/* ===== Session drawer (opened from the top bar) =====
+   Slides in from the right, over a dimmed page. */
+.drawer {
+  inset: 0 0 0 auto; /* stick to the right edge */
+  width: min(23rem, 100vw);
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* scrolling the drawer never scrolls the page */
+  border: none;
+  border-left: 1px solid var(--line);
+  border-radius: 1.5rem 0 0 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: -20px 0 50px rgb(0 0 0 / 0.3);
+}
+.drawer[open] {
+  animation: slide-in 0.25s ease;
+}
+.drawer::backdrop {
+  background: rgb(10 6 25 / 0.45);
+  backdrop-filter: blur(2px);
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.drawer-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
 .panel {
   display: grid;
   gap: 1rem;
@@ -539,11 +798,6 @@ p {
 }
 
 /* ===== Phones and small windows: one column ===== */
-@media (max-width: 860px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* ===== Small line under the time ===== */
 .sub-time {
@@ -688,12 +942,6 @@ p {
 }
 
 /* ===== Extra time ===== */
-.ring-extra {
-  stroke: var(--extra);
-  opacity: 0.35;
-  stroke-dasharray: 0 999;
-}
-
 .extend {
   margin-top: 1.5rem;
   padding: 1rem 1.25rem;
@@ -738,28 +986,45 @@ kbd {
   color: var(--text);
 }
 
-/* ===== Research section ===== */
+/* ===== Research pop-up (opened by "Why this rhythm?") ===== */
 .why {
-  margin-top: 2rem;
-  border-top: 1px solid var(--line);
-  padding-top: 1.25rem;
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: min(85vh, 46rem);
+  padding: 1.5rem 1.6rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
 }
-.why summary {
-  cursor: pointer;
+.why[open] {
+  animation: pop-in 0.2s ease;
+}
+.why::backdrop {
+  background: rgb(10 6 25 / 0.55);
+  backdrop-filter: blur(3px);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.why-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.why-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
   font-weight: 800;
-  font-size: 1.05rem;
-  width: fit-content;
-}
-.why summary:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 6px;
 }
 .why-body {
   display: grid;
   gap: 0.85rem;
-  max-width: 46rem;
-  margin-top: 1rem;
   color: var(--muted);
 }
 .why-body strong {
