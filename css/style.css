@@ -30,18 +30,18 @@
   color-scheme: dark;
 }
 
-/* ===== Light theme ===== */
+/* ===== Light theme: pale green, easier on the eyes than white ===== */
 [data-theme="light"] {
-  --bg: #39641a31;
-  --surface: #ffffff;
-  --track: #e7e3f1;
-  --text: #1d1b2f;
-  --muted: #5f5b7a;
-  --line: #e1ddee;
-  --focus: #d9542a; /* darker coral, readable on white */
-  --break: #23875c;
-  --extra: #b07800;
-  --on-color: #ffffff;
+  --bg: #d9e1d3; /* the pale see-through green, as it looks on white */
+  --surface: #e9eee5;
+  --track: #c5d1bc;
+  --text: #1a2716;
+  --muted: #475742;
+  --line: #c2cdb9;
+  --focus: #a63d17; /* deep coral, readable on sage */
+  --break: #166a5c; /* deep teal, stands apart from the green background */
+  --extra: #7d5300; /* deep amber */
+  --on-color: #f3f6ef;
   color-scheme: light;
 }
 
