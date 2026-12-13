@@ -15,8 +15,8 @@
     "url": "git+https://github.com/ShirazMK/good-enough.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Chiraz Mejhed",
+  "license": "MIT",
   "type": "module",
   "bugs": {
     "url": "https://github.com/ShirazMK/good-enough/issues"
